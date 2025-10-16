@@ -2,16 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Proyecto Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Proyecto Web Mejorado</title>
   <link rel="stylesheet" href="css/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="container">
 
-    <!-- Formulario de login -->
     <h1>Bienvenido a Mi Proyecto</h1>
+
+    <!-- FORMULARIO LOGIN -->
     <form id="login-form" class="login-form">
       <label for="usuario">Usuario:</label>
       <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario" required />
@@ -19,19 +20,41 @@
       <label for="password">Contraseña:</label>
       <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required />
 
-      <button type="submit">Iniciar Sesión</button>
+      <button type="submit" id="btn-login">Iniciar Sesión</button>
     </form>
 
-    <!-- Ventana de bienvenida que estará oculta -->
-    <div id="welcome-window" class="welcome-window hidden">
-      <h2>¡Bienvenido, <span id="username-display"></span>!</h2>
-      <p>Estos son tus datos básicos:</p>
-      <ul>
-        <li>Usuario: <span id="user-info"></span></li>
-        <li>Rol: Usuario estándar</li>
-        <li>Acceso concedido el: <span id="access-date"></span></li>
-      </ul>
-      <button id="logout-btn">Cerrar sesión</button>
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="welcome-screen" class="hidden">
+      <h2>¡Hola, <span id="nombre-usuario"></span>!</h2>
+      <p>Has iniciado sesión correctamente.</p>
+
+      <div class="botones-container">
+        <button id="btn-ver-historial">Ver Historial</button>
+        <button id="btn-comentario">Escribir Comentario</button>
+        <button id="btn-logout" class="btn-secondary">Cerrar Sesión</button>
+      </div>
+    </div>
+
+    <!-- HISTORIAL DE USUARIOS -->
+    <div id="historial-usuarios" class="hidden">
+      <h3>Historial de Usuarios</h3>
+      <ul id="lista-usuarios"></ul>
+
+      <div class="botones-container">
+        <button id="btn-eliminar-seleccionados" disabled>Eliminar Seleccionados</button>
+        <button id="btn-volver-historial" class="btn-secondary">Volver</button>
+      </div>
+    </div>
+
+    <!-- FORMULARIO DE COMENTARIOS -->
+    <div id="form-comentarios" class="hidden">
+      <h3>Escribe un Comentario</h3>
+      <textarea id="comentario" rows="5" placeholder="Escribe tu comentario aquí..."></textarea>
+
+      <div class="botones-container">
+        <button id="btn-enviar-comentario">Enviar Comentario</button>
+        <button id="btn-volver-comentario" class="btn-secondary">Volver</button>
+      </div>
     </div>
 
   </div>
